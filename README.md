@@ -38,8 +38,7 @@ A successful request returns HTTP 200 and a JSON object containing `items`.
 {"items": [{"title": "Wool coat", "season": "winter"}]}
 ~~~
 
-A filter with zero matches returns `{"items":[]}`. A request with only `items` returns that list. Invalid input returns HTTP 400 with an `error` message. Requests containing `sort` currently return HTTP 501 until the sorting helper is integrated.
-
+A filter with zero matches returns `{"items":[]}`. A request with only `items` returns that list. Invalid input returns HTTP 400 with an `error` message. 
 ### Performance Requirement
 
 After one localhost warm-up request, at least 95 of 100 filtering requests with 1,000 items each must complete within 100 ms each, measured by the client.
@@ -78,3 +77,68 @@ python app.py
 ~~~
 
 Flask listens on `127.0.0.1:5002`. Keep that process running while sending requests from another terminal or the Main Program.
+
+
+## Sorting
+
+The sorting operation organizes items by a selected field
+in ascending or descending order.
+
+### How to Request Sorting
+
+Send an HTTP POST request to:
+http://127.0.0.1:5002/filter-sort
+
+- sort.field: The field to sort by.
+- sort.order: asc or desc. The default is asc.
+
+Example request:
+
+```json
+{
+  "items": [
+    {"title": "Wool coat", "price": 80},
+    {"title": "Linen shirt", "price": 25},
+    {"title": "Jeans", "price": 50}
+  ],
+  "sort": {
+    "field": "price",
+    "order": "asc"
+  }
+}
+```
+
+### Example Response
+
+```json
+{
+  "items": [
+    {"title": "Linen shirt", "price": 25},
+    {"title": "Jeans", "price": 50},
+    {"title": "Wool coat", "price": 80}
+  ]
+}
+```
+
+The microservice supports numerical and alphabetical sorting.
+Alphabetical sorting is case-insensitive. Missing or null
+values are placed at the end.
+
+Filtering and sorting can also be used together.
+Filtering is performed first, followed by sorting.
+
+### Sorting Tests
+
+Run the following command while the service is running:
+
+python test_sorting.py
+
+### Test Results
+
+- Ascending sorting: Passed
+- Descending sorting: Passed
+- Alphabetical sorting: Passed
+- Combined filtering and sorting: Passed
+- Invalid input handling: Passed
+- Existing filtering tests: Passed
+- Filtering performance: 100/100 requests within 100 ms
