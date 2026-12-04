@@ -7,6 +7,19 @@ from sorting import sort_items
 app = Flask(__name__)
 
 
+@app.after_request
+def add_cors_headers(response):
+    origin = request.headers.get("Origin")
+    allowed = ("http://localhost:8000", "http://127.0.0.1:8000")
+    if origin in allowed:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+        response.headers["Vary"] = "Origin"
+    return response
+
+
+
 @app.post("/filter-sort")
 def filter_and_sort():
     body = request.get_json(silent=True)
@@ -54,4 +67,4 @@ def filter_and_sort():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5002)
+    app.run(host="127.0.0.1", port=5004)

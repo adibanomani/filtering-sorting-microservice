@@ -4,7 +4,7 @@ import json
 from time import perf_counter
 from urllib.request import Request, urlopen
 
-URL = "http://127.0.0.1:5002/filter-sort"
+URL = "http://127.0.0.1:5004/filter-sort"
 
 
 def main():
