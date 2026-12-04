@@ -8,7 +8,7 @@ The Filtering and Sorting microservice accepts a list of JSON objects. The filte
 
 ### How to Request Data
 
-Send an HTTP POST request to `http://127.0.0.1:5002/filter-sort` with `Content-Type: application/json`.
+Send an HTTP POST request to `http://127.0.0.1:5004/filter-sort` with `Content-Type: application/json`.
 
 - `items` is an array of objects.
 - `filter.field` is the nonblank name of the field to check.
@@ -25,7 +25,7 @@ Send an HTTP POST request to `http://127.0.0.1:5002/filter-sort` with `Content-T
 ~~~
 
 ~~~bash
-curl -i http://127.0.0.1:5002/filter-sort \
+curl -i http://127.0.0.1:5004/filter-sort \
   -H 'Content-Type: application/json' \
   -d '{"items":[{"title":"Wool coat","season":"winter"},{"title":"Linen shirt","season":"summer"}],"filter":{"field":"season","value":"winter"}}'
 ~~~
@@ -76,7 +76,7 @@ python -m pip install -r requirements.txt
 python app.py
 ~~~
 
-Flask listens on `127.0.0.1:5002`. Keep that process running while sending requests from another terminal or the Main Program.
+Flask listens on `127.0.0.1:5004`. Keep that process running while sending requests from another terminal or the Main Program.
 
 
 ## Sorting
@@ -87,7 +87,7 @@ in ascending or descending order.
 ### How to Request Sorting
 
 Send an HTTP POST request to:
-http://127.0.0.1:5002/filter-sort
+http://127.0.0.1:5004/filter-sort
 
 - sort.field: The field to sort by.
 - sort.order: asc or desc. The default is asc.

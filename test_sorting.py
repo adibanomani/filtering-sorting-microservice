@@ -1,7 +1,7 @@
 
 import requests
 
-URL = "http://127.0.0.1:5002/filter-sort"
+URL = "http://127.0.0.1:5004/filter-sort"
 
 items = [
     {"title": "Wool coat", "price": 80, "season": "winter"},
