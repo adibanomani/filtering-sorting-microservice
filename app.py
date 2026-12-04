@@ -1,6 +1,8 @@
+
 from flask import Flask, jsonify, request
 
 from filtering import filter_items
+from sorting import sort_items
 
 app = Flask(__name__)
 
@@ -32,7 +34,21 @@ def filter_and_sort():
         items = filter_items(items, field, criteria["value"])
 
     if "sort" in body:
-        return jsonify(error="Sorting has not been connected yet."), 501
+        criteria = body["sort"]
+
+        if not isinstance(criteria, dict):
+            return jsonify(error="sort must be an object."), 400
+
+        field = criteria.get("field")
+        order = criteria.get("order", "asc")
+
+        if not isinstance(field, str) or not field.strip():
+            return jsonify(error="sort.field must be a nonblank string."), 400
+
+        if order not in ("asc", "desc"):
+            return jsonify(error="sort.order must be asc or desc."), 400
+
+        items = sort_items(items, field, order)
 
     return jsonify(items=items), 200
 
